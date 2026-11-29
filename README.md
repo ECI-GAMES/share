@@ -45,5 +45,5 @@ bundle exec jekyll serve
 
 ## GitHub Pages 发布
 
-项目已包含 `.github/workflows/pages.yml`。将仓库推送到 GitHub 后，在仓库的 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**，之后推送到 `main` 分支即可自动构建和发布。
+项目已包含 `.github/workflows/pages.yml`。将仓库推送到 GitHub 后，在仓库的 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**，之后推送到 `master` 分支即可自动构建和发布。
 
