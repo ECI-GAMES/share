@@ -1,30 +1,38 @@
 ---
 layout: default
-title: Nginx / OpenResty 技术分享
-description: 从请求进入网关，到请求被治理，再到网关承载轻量业务能力。
+title: Nginx 分享案例
+description: 通过 10 个可运行案例学习 Nginx 与 OpenResty。
 ---
 
-## 从请求进入网关，到请求被治理
+## 从静态文件到 Lua 鉴权
 
-这是一套围绕真实 Nginx / OpenResty 网关场景整理的技术分享资料，覆盖统一入口、精确路由、协议适配、静态站点、对象存储、Lua 动态渲染、可观测性与发布运维。
+这是一套面向有工作经验听众的 Nginx / OpenResty 分享案例。每个主案例都提供完整配置，重点讲清一个可以复用的工程问题。
 
 ## 开始阅读
 
 | 主题 | 内容 |
 | --- | --- |
-| [项目画像与分享主线]({{ '/guide/' | relative_url }}) | 先建立整体架构认知，了解项目画像、选型边界和分享主线。 |
-| [入口、路由与上游适配]({{ '/chapters/routing-and-upstream/' | relative_url }}) | 从 HTTPS、`location` 到 `proxy_pass`，建立一条完整请求链。 |
-| [静态资源与外部资源]({{ '/chapters/static-and-assets/' | relative_url }}) | 聚焦 SPA、OSS/CDN、`try_files` 和 CORS 的工程边界。 |
-| [WebSocket 与响应体改写]({{ '/chapters/websocket-and-rewrite/' | relative_url }}) | 讲清连接升级和 `sub_filter` 的冲突点。 |
-| [OpenResty/Lua 能力边界]({{ '/chapters/openresty-lua-boundary/' | relative_url }}) | 讨论动态页面、ETag、异步埋点和业务服务边界。 |
-| [发布验证与结论]({{ '/chapters/release-and-verification/' | relative_url }}) | 从 `nginx -t`、只读挂载和日志验证发布闭环。 |
+| [分享目录与运行约定]({{ '/guide/' | relative_url }}) | 查看 10 个案例的顺序、运行前提和项目映射。 |
+| [案例 1：Nginx 的优点]({{ '/cases/01-nginx-overview/' | relative_url }}) | 用最少内容建立 Nginx 的基本认知。 |
+| [案例 2：静态文件服务]({{ '/cases/02-static-files/' | relative_url }}) | 区分 `root`、`alias` 和 `try_files`。 |
+| [案例 3：反向代理]({{ '/cases/03-reverse-proxy/' | relative_url }}) | 把 `/api/` 转发到后端服务。 |
+| [案例 4～7：请求治理与流量分发]({{ '/guide/' | relative_url }}) | 从 CORS、Cookie、`location` 到负载均衡。 |
+| [案例 8～10：OpenResty/Lua]({{ '/guide/' | relative_url }}) | 从 Hello World 到 MySQL 和 Redis 鉴权。 |
 
-## 附录
+## 全部案例
 
-- [完整案例卡片]({{ '/appendix/cases/' | relative_url }})
-- [配置映射与讲解提示]({{ '/appendix/mapping/' | relative_url }})
-- [网络治理补充案例]({{ '/appendix/network/' | relative_url }})
-- [OpenResty 与 Node.js / MySQL 对比]({{ '/appendix/architecture/' | relative_url }})
+| 编号 | 案例 |
+| --- | --- |
+| 1 | [Nginx 的优点与适用边界]({{ '/cases/01-nginx-overview/' | relative_url }}) |
+| 2 | [静态文件服务]({{ '/cases/02-static-files/' | relative_url }}) |
+| 3 | [静态文件与接口反向代理]({{ '/cases/03-reverse-proxy/' | relative_url }}) |
+| 4 | [反向代理处理 AJAX CORS]({{ '/cases/04-cors/' | relative_url }}) |
+| 5 | [Cookie 转换为 Token 请求头]({{ '/cases/05-cookie-to-token/' | relative_url }}) |
+| 6 | [`location` 模式与匹配优先级]({{ '/cases/06-location-priority/' | relative_url }}) |
+| 7 | [负载均衡与故障转移]({{ '/cases/07-load-balancing/' | relative_url }}) |
+| 8 | [OpenResty Lua Hello World]({{ '/cases/08-lua-hello/' | relative_url }}) |
+| 9 | [Lua 查询 MySQL]({{ '/cases/09-lua-mysql/' | relative_url }}) |
+| 10 | [Lua + Redis 用户身份鉴权]({{ '/cases/10-lua-redis-auth/' | relative_url }}) |
 
 ## 适合谁
 

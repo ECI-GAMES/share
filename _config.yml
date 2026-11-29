@@ -1,5 +1,5 @@
-title: OpenResty 技术分享
-description: 面向 GitHub Pages 的 Nginx 与 OpenResty 网关技术分享、案例和配置复盘。
+title: Nginx / OpenResty 分享案例
+description: 通过 10 个可运行案例学习 Nginx 与 OpenResty。
 lang: zh-CN
 timezone: Asia/Shanghai
 

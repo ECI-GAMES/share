@@ -1,36 +1,34 @@
-# Nginx / OpenResty 技术分享站
+# Nginx / OpenResty 分享案例
 
-这是一个面向 GitHub Pages 的 Nginx / OpenResty 技术分享项目，内容从真实网关场景抽象而来，适合用于技术分享、团队培训和配置复盘。
+这是一个面向 GitHub Pages 的 Nginx / OpenResty 技术分享项目，使用 10 个可运行案例组织内容，适合用于技术分享、团队培训和配置复盘。
 
-当前推荐按 40 分钟进行分享：主讲聚焦 5 个主题块，完整案例和网络治理专题作为现场追问或后续分享的备选材料。
+当前推荐按 40 分钟进行分享：案例 1～7 建立 Nginx 网关基础，案例 8～10 介绍 OpenResty/Lua 的动态能力。
 
 在线阅读入口：打开仓库发布后的 GitHub Pages 首页即可按主题浏览全部内容。
 
 ## 内容导航
 
-- [项目画像与分享主线](00_分享目录与项目画像.md)：了解项目架构、选型边界和整套分享的组织方式。
-- [入口、路由与上游适配](chapters/01-routing-and-upstream.md)：从 HTTPS、`location` 到 `proxy_pass`，建立一条完整请求链。
-- [静态资源与外部资源](chapters/02-static-and-assets.md)：聚焦 SPA、OSS/CDN、`try_files` 和 CORS 的工程边界。
-- [WebSocket 与响应体改写](chapters/03-websocket-and-rewrite.md)：讲清连接升级和 `sub_filter` 的冲突点。
-- [OpenResty/Lua 能力边界](chapters/04-openresty-lua-boundary.md)：讨论动态页面、ETag、异步埋点和业务服务边界。
-- [发布验证与结论](chapters/05-release-and-verification.md)：从 `nginx -t`、只读挂载和日志验证发布闭环。
+- [分享目录与运行约定](00_分享目录与项目画像.md)：查看 10 个案例的顺序、前置条件和项目映射。
+- [案例 1：Nginx 的优点](cases/01-nginx-overview.md)
+- [案例 2：静态文件服务](cases/02-static-files.md)
+- [案例 3：静态文件与接口反向代理](cases/03-reverse-proxy.md)
+- [案例 4：反向代理处理 AJAX CORS](cases/04-cors.md)
+- [案例 5：Cookie 转换为 Token](cases/05-cookie-to-token.md)
+- [案例 6：`location` 模式与匹配优先级](cases/06-location-priority.md)
+- [案例 7：负载均衡与故障转移](cases/07-load-balancing.md)
+- [案例 8：OpenResty Lua Hello World](cases/08-lua-hello.md)
+- [案例 9：Lua 查询 MySQL](cases/09-lua-mysql.md)
+- [案例 10：Lua + Redis 用户身份鉴权](cases/10-lua-redis-auth.md)
 
-### 附录
-
-- [完整案例卡片](01_案例卡片.md)：按问题、配置、收益和风险拆分的完整案例。
-- [配置映射与讲解提示](02_配置映射与讲解提示.md)：将案例映射到真实配置，并区分已生效能力和预留能力。
-- [网络治理补充案例](03_网络补充案例.md)：限流、缓存、故障转移、灰度、鉴权、流量镜像、优雅 reload、状态监控、大文件分片和 gzip 预压缩。
-- [OpenResty 与 Node.js / MySQL 对比](04_OpenResty与Node.js_MySQL对比.md)：比较网关直连数据库和独立业务服务的架构边界。
-
-主讲顺序、时间分配和备选案例以[项目画像与分享主线](00_分享目录与项目画像.md)中的“40 分钟主讲目录”为准。
+所有 Nginx/OpenResty 配置案例都使用完整配置格式；数据库、Redis 和后端服务属于外部运行依赖，具体前置条件写在对应案例中。
 
 ## 阅读约定
 
-- 配置示例默认按“可粘贴到 `http {}` 或作为独立 `nginx.conf` 片段”编写；域名、端口、证书路径和后端地址需要替换成实际环境值。
-- `limit_req_zone`、`limit_conn_zone`、`proxy_cache_path`、`map`、`split_clients` 等指令放在 `http {}` 层级；`server` 和 `location` 片段放在对应的 `http {}` 内。
-- OpenResty 案例依赖 Lua 模块；`auth_request`、`mirror`、`stub_status`、`slice` 等案例需要确认镜像已编译对应模块。
-- 数据库密码、证书内容、内网地址等敏感值均使用占位符或抽象名称，不应直接替换为真实凭据后提交。
-- 分享时建议把“配置片段”和“请求流转图”放在同一页，把风险点放在下一页作为复盘。
+- 案例 2～7 是完整 `nginx.conf`，案例 8～10 是完整 OpenResty 配置；不需要再拼接隐藏的 `events`、`http` 或 `server` 片段。
+- 静态目录统一使用示例路径 `/srv/demo/site` 和 `/srv/demo/assets`；运行前准备对应目录或修改为实际路径。
+- 代理案例默认使用 `127.0.0.1:3000`，负载均衡案例使用 `3001`、`3002`、`3003`；端口没有后端监听时，配置仍可通过语法检查，但访问会失败。
+- 案例 9 需要 `lua-resty-mysql` 和 MySQL；案例 10 需要 `lua-resty-redis` 和 Redis，依赖安装命令写在案例页面中。
+- 示例密码、数据库地址和 Token 只用于演示，实际项目应改为环境配置或密钥管理。
 
 ## 本地预览
 
@@ -45,5 +43,5 @@ bundle exec jekyll serve
 
 ## GitHub Pages 发布
 
-项目已包含 `.github/workflows/pages.yml`。将仓库推送到 GitHub 后，在仓库的 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**，之后推送到 `master` 分支即可自动构建和发布。
+项目已包含 `.github/workflows/pages.yml`。将仓库推送到 GitHub 后，在仓库的 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**，之后推送到工作流配置的 `pages` 分支即可自动构建和发布。
 
