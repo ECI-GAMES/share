@@ -2,6 +2,8 @@
 layout: default
 title: 案例 1：Nginx 的优点与适用边界
 permalink: /cases/01-nginx-overview/
+parent: Nginx 分享案例目录
+nav_order: 1
 ---
 
 # 案例 1：Nginx 的优点与适用边界

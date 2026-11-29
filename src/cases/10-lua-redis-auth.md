@@ -2,6 +2,8 @@
 layout: default
 title: 案例 10：Lua + Redis 用户身份鉴权
 permalink: /cases/10-lua-redis-auth/
+parent: Nginx 分享案例目录
+nav_order: 10
 ---
 
 # 案例 10：Lua + Redis 用户身份鉴权

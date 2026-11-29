@@ -2,6 +2,8 @@
 layout: default
 title: 案例 4：反向代理处理 AJAX CORS
 permalink: /cases/04-cors/
+parent: Nginx 分享案例目录
+nav_order: 4
 ---
 
 # 案例 4：反向代理处理 AJAX CORS

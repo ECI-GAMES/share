@@ -2,6 +2,8 @@
 layout: default
 title: 案例 7：负载均衡与故障转移
 permalink: /cases/07-load-balancing/
+parent: Nginx 分享案例目录
+nav_order: 7
 ---
 
 # 案例 7：负载均衡与故障转移

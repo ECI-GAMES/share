@@ -2,6 +2,8 @@
 layout: default
 title: 案例 2：静态文件服务
 permalink: /cases/02-static-files/
+parent: Nginx 分享案例目录
+nav_order: 2
 ---
 
 # 案例 2：静态文件服务

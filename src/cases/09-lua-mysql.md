@@ -2,6 +2,8 @@
 layout: default
 title: 案例 9：Lua 查询 MySQL
 permalink: /cases/09-lua-mysql/
+parent: Nginx 分享案例目录
+nav_order: 9
 ---
 
 # 案例 9：Lua 查询 MySQL

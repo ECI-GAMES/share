@@ -2,6 +2,8 @@
 layout: default
 title: 案例 5：Cookie 转换为 Token 请求头
 permalink: /cases/05-cookie-to-token/
+parent: Nginx 分享案例目录
+nav_order: 5
 ---
 
 # 案例 5：Cookie 转换为 Token 请求头

@@ -2,6 +2,8 @@
 layout: default
 title: 案例 3：静态文件与接口反向代理
 permalink: /cases/03-reverse-proxy/
+parent: Nginx 分享案例目录
+nav_order: 3
 ---
 
 # 案例 3：静态文件与接口反向代理

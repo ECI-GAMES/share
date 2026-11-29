@@ -2,6 +2,8 @@
 layout: default
 title: 案例 8：OpenResty Lua Hello World
 permalink: /cases/08-lua-hello/
+parent: Nginx 分享案例目录
+nav_order: 8
 ---
 
 # 案例 8：OpenResty Lua Hello World

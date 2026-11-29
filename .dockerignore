@@ -1,0 +1,8 @@
+.git
+.github
+.bundle
+vendor/bundle
+_site
+.jekyll-cache
+.sass-cache
+*.log

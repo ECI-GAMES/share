@@ -2,6 +2,8 @@
 layout: default
 title: 案例 6：location 模式与匹配优先级
 permalink: /cases/06-location-priority/
+parent: Nginx 分享案例目录
+nav_order: 6
 ---
 
 # 案例 6：`location` 模式与匹配优先级

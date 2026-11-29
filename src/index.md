@@ -2,6 +2,7 @@
 layout: default
 title: Nginx 分享案例
 description: 通过 10 个可运行案例学习 Nginx 与 OpenResty。
+nav_order: 1
 ---
 
 ## 从静态文件到 Lua 鉴权
