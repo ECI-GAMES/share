@@ -1,4 +1,10 @@
-# OpenResty 直连 MySQL vs Nginx 反向代理 Node.js
+---
+layout: default
+title: OpenResty 与 Node.js / MySQL 对比（附录）
+permalink: /appendix/architecture/
+---
+
+# OpenResty 直连 MySQL vs Nginx 反向代理 Node.js（附录）
 
 ## 一句话区别
 

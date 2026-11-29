@@ -1,0 +1,23 @@
+title: OpenResty 技术分享
+description: 面向 GitHub Pages 的 Nginx 与 OpenResty 网关技术分享、案例和配置复盘。
+lang: zh-CN
+timezone: Asia/Shanghai
+
+theme: jekyll-theme-cayman
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - .gitignore
+  - .gitattributes
