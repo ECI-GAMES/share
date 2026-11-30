@@ -1,0 +1,4 @@
+# DSH 插件共享配置文件（每个插件按自身插件名读取对应分区）
+tool-file-sync:
+  server: svon
+  remote_dir: /data/demo/share

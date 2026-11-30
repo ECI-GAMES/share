@@ -1,12 +1,11 @@
 ---
 layout: default
-title: 案例 8：OpenResty Lua Hello World
-permalink: /cases/08-lua-hello/
-parent: Nginx 分享案例目录
+title: OpenResty Lua Hello World
+permalink: /cases/lua-hello/
 nav_order: 8
 ---
 
-# 案例 8：OpenResty Lua Hello World
+# OpenResty Lua Hello World
 
 ## 目标
 
@@ -15,24 +14,16 @@ nav_order: 8
 ## 完整 OpenResty 配置
 
 ```nginx
-events {
-    worker_connections 1024;
-}
+lua_code_cache on;
 
-http {
-    lua_code_cache on;
+server {
+    listen 8080;
+    server_name _;
 
-    server {
-        listen 8080;
-        server_name _;
-
-        location = /hello {
-            default_type text/plain;
-
-            content_by_lua_block {
-                ngx.header.content_type = "text/plain; charset=utf-8"
-                ngx.say("Hello, OpenResty!")
-            }
+    location = /hello {
+        content_by_lua_block {
+            ngx.header.content_type = "text/plain; charset=utf-8"
+            ngx.say("Hello, OpenResty!")
         }
     }
 }
