@@ -13,7 +13,7 @@ WORKDIR /site
 # need to provide its own Ruby environment or Gemfile.
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends build-essential git \
-    && gem install --no-document github-pages jekyll-remote-theme jekyll-include-cache \
+    && gem install --no-document github-pages \
     && rm -rf /var/lib/apt/lists/*
 
 EXPOSE 4000

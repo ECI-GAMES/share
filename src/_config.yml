@@ -3,27 +3,9 @@ description: 通过 9 个可运行案例学习 Nginx 与 OpenResty。
 lang: zh-CN
 timezone: Asia/Shanghai
 
-remote_theme: just-the-docs/just-the-docs@v0.12.0
-color_scheme: light
+theme: jekyll-theme-cayman
 markdown: kramdown
 highlighter: rouge
-
-search_enabled: true
-heading_anchors: true
-nav_sort: case_insensitive
-back_to_top: true
-back_to_top_text: 返回顶部
-
-aux_links:
-  项目仓库:
-    - https://github.com/svonme/share
-
-gh_edit_link: true
-gh_edit_link_text: 在 GitHub 上编辑此页
-gh_edit_repository: https://github.com/svonme/share
-gh_edit_branch: pages
-gh_edit_source: src
-gh_edit_view_mode: edit
 
 kramdown:
   input: GFM
@@ -31,8 +13,6 @@ kramdown:
 
 plugins:
   - jekyll-feed
-  - jekyll-remote-theme
-  - jekyll-include-cache
 
 exclude:
   - Gemfile

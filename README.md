@@ -2,7 +2,7 @@
 
 这是一个面向 GitHub Pages 的 Nginx / OpenResty 技术分享项目，首页先介绍 Nginx 的优点与适用边界，再使用 9 个可运行案例组织内容，适合用于技术分享、团队培训和配置复盘。
 
-站点使用 [Just the Docs](https://just-the-docs.com/) 主题，提供侧边栏导航、全文搜索、面包屑和代码示例友好的文档布局。
+站点使用 [Cayman](https://github.com/pages-themes/cayman) 主题，以简洁的 GitHub Pages 风格展示案例内容。
 
 当前推荐按 40 分钟进行分享：首页建立 Nginx 网关基础认知，标准 Nginx 案例介绍核心能力，OpenResty/Lua 案例介绍动态能力。
 
