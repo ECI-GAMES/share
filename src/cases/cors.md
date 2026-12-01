@@ -24,7 +24,7 @@ map $http_origin $cors_origin {
 server {
     listen 8080;
     server_name _;
-    root /srv/demo/site;
+    root /data/demo/site;
 
     location /api/ {
         add_header Access-Control-Allow-Origin $cors_origin always;

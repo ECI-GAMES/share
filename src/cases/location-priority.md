@@ -13,7 +13,7 @@ nav_order: 6
 server {
     listen 8080;
     server_name _;
-    root /srv/demo/site;
+    root /data/demo/site;
 
     # 1. 精确匹配：只匹配 /health。
     location = /health {
@@ -22,7 +22,7 @@ server {
 
     # 2. ^~ 前缀：命中后不再检查正则 location。
     location ^~ /assets/ {
-        alias /srv/demo/assets/;
+        alias /data/demo/assets/;
     }
 
     # 3. 正则匹配：匹配其他位置的 CSS/JS 文件。

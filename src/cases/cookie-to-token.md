@@ -28,7 +28,7 @@ map $cookie_session_id $authorization_header {
 server {
     listen 8080;
     server_name _;
-    root /srv/demo/site;
+    root /data/demo/site;
 
     location /api/ {
         proxy_http_version 1.1;

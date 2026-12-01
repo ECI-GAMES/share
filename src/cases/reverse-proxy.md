@@ -9,7 +9,7 @@ nav_order: 3
 
 ## 目标
 
-在同一个域名下保留静态页面，同时把 `/api/` 开头的请求转发到后端服务。假设后端监听 `127.0.0.1:3000`。
+在同一个域名下将部分请求转发到其它服务
 
 ## 完整配置
 
@@ -17,22 +17,41 @@ nav_order: 3
 server {
     listen 8080;
     server_name _;
-    root /srv/demo/site;
+    root /data/demo/site;
 
-    # /api/users -> http://127.0.0.1:3000/users
-    # proxy_pass 末尾的 / 会替换掉匹配到的 /api/。
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
     location /api/ {
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-
         proxy_connect_timeout 3s;
         proxy_send_timeout 10s;
         proxy_read_timeout 10s;
 
+        proxy_pass http://127.0.0.1:3000;
+
+        # 访问 /api/user/1 -> 转发到 http://127.0.0.1:3000/api/user/1
+    }
+    
+    location /api/ {
         proxy_pass http://127.0.0.1:3000/;
+        # proxy_pass 末尾的 / 会替换掉匹配到的 /api/。
+        # 访问 /api/user/1 -> 转发到 http://127.0.0.1:3000/user/1
+    }
+
+    location ~ ^/api/(.+)$ {
+        proxy_pass http://127.0.0.1:3000;
+
+        # 此处转发地址末尾不能设置 `/`, 因为正则模式下 nginx 不知道如何处理请求地址
+    }
+
+    location ~ ^/api/(.+)$ {
+        rewrite ^/api/(.*)$ /$1 break;
+        # 如果需要删除 api 关键字, 通过重写 url 地址来修正转发地址
+
+        proxy_pass http://127.0.0.1:3000;
     }
 
     location / {
@@ -41,9 +60,7 @@ server {
 }
 ```
 
-## 讲解重点
+## 技巧
 
-- `/api/` 是网关和静态页面之间的边界。
-- `proxy_pass http://127.0.0.1:3000/;` 的 URI 部分决定路径替换行为。
-- `X-Forwarded-*` 让后端知道原始客户端和原始协议。
-- Nginx 可以正常启动；访问 `/api/` 时才要求 `127.0.0.1:3000` 有服务监听。
+- proxy_pass 末尾有 `/` 则不会携带 `location` 中的规则
+- 通过正则方式规则匹配路由时，转发地址不能配置路径, 包括只在末尾设置 `/` 
