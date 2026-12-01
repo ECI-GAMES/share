@@ -7,7 +7,9 @@ nav_order: 6
 
 # `location` 模式与匹配优先级
 
-## 完整配置
+location 常见的几种配置方式
+
+## 配置
 
 ```nginx
 server {
@@ -20,25 +22,36 @@ server {
         return 200 "health: ok\n";
     }
 
-    # 2. ^~ 前缀：命中后不再检查正则 location。
+    # 2. ^~ 前缀：如果请求地址与该规则匹配上，则不在检测其它 location 规则
     location ^~ /assets/ {
         alias /data/demo/assets/;
     }
 
-    # 3. 正则匹配：匹配其他位置的 CSS/JS 文件。
+    # 3. 正则匹配
     location ~* \.(?:css|js)$ {
         expires 1h;
         try_files $uri =404;
     }
 
-    # 4. 普通前缀：匹配 /api/ 开头的请求。
+    # 4. 匹配 /api/ 开头的请求地址
     location /api/ {
         return 200 '{"route":"api-prefix"}\n';
     }
 
-    # 5. 最后兜底：SPA 文件回退。
+    # 5. 兜底：常用于 SPA 服务
     location / {
         try_files $uri $uri/ /index.html;
+    }
+
+    # 命名规则，常用于 nginx 内部请求
+    location @image {
+        proxy_pass http://127.0.0.1:3000;
+        # 在命名规则的逻辑中 proxy_pass 的要求与正则模式相同
+    }
+
+    location /images/ {
+        # 先在本地尝试获取 $url 对应的文件，如果不存在在将请求转发到 @image
+        try_files $uri @image;
     }
 }
 ```
@@ -46,14 +59,12 @@ server {
 ## 匹配顺序
 
 1. 先检查精确匹配 `=`。
-2. 再记录最长的普通前缀匹配。
-3. 如果最长前缀带 `^~`，直接使用它，不再检查正则。
-4. 否则按配置文件出现顺序检查正则 `~` / `~*`，第一个命中的正则生效。
-5. 没有正则命中时，回到之前记录的最长前缀。
+2. 在匹配 `^~` 关键字，如果该规则有命中的则停止。
+3. 在匹配正则模式 `~` / `~*`，按 location 的先后顺序进行匹配, 命中后也会停止。
+4. 最后为普通的前缀匹配，规则为匹配长度最大的优先级最高, 比如 `/api/` 的优先级大于 `/`。
 
-## 观察方式
+## 技巧
 
-- `/health` 命中精确匹配。
-- `/assets/app.js` 命中 `^~ /assets/`，不会被 CSS/JS 正则再次处理。
-- `/app.js` 命中正则 location。
-- `/api/users` 命中普通前缀。
+- `~` 正则匹配规则的关键字
+- `~*` 不区分大小写
+- `@` 命名规则只在 server 空间内使用，不对外提供服务，类似于私有方法

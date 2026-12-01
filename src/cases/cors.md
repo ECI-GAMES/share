@@ -7,11 +7,10 @@ nav_order: 4
 
 # 反向代理处理 AJAX CORS
 
-## 目标
+在 Nginx 中提前处理跨域，提高请求的响应效率
 
-在案例 3 的 `/api/` 代理上增加 CORS。示例只允许本地开发前端来源；生产环境应替换为明确的域名白名单。
 
-## 完整配置
+## 配置
 
 ```nginx
 # 只反射白名单来源，不直接把任意 Origin 原样返回。
@@ -26,6 +25,12 @@ server {
     server_name _;
     root /data/demo/site;
 
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
     location /api/ {
         add_header Access-Control-Allow-Origin $cors_origin always;
         add_header Access-Control-Allow-Credentials "true" always;
@@ -39,11 +44,7 @@ server {
             return 204;
         }
 
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        
         proxy_pass http://127.0.0.1:3000/;
     }
 
@@ -53,8 +54,20 @@ server {
 }
 ```
 
-## 讲解重点
+## 技巧
 
 - AJAX 跨域通常先发送 `OPTIONS` 预检请求。
 - `Access-Control-Allow-Credentials: true` 不能搭配 `*`，所以配置返回经过白名单校验的 Origin。
-- CORS 只解决浏览器访问权限，不解决后端认证和业务授权。
+
+
+## 隐藏头信息
+
+如果 proxy_pass 返回的头信息中与自定义的头信息重复
+
+```nginx
+proxy_hide_header Access-Control-Allow-Origin;
+proxy_hide_header Access-Control-Allow-Credentials;
+proxy_hide_header Access-Control-Allow-Methods;
+proxy_hide_header Access-Control-Allow-Headers;
+proxy_hide_header Access-Control-Max-Age;
+```
