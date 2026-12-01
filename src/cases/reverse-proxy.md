@@ -37,14 +37,15 @@ server {
     
     location /api/ {
         proxy_pass http://127.0.0.1:3000/;
-        # proxy_pass 末尾的 / 会替换掉匹配到的 /api/。
+        # proxy_pass 末尾的 / 表示指定请求路径，此时 nginx 会忽略 url 中关于 location 的规则
         # 访问 /api/user/1 -> 转发到 http://127.0.0.1:3000/user/1
     }
 
     location ~ ^/api/(.+)$ {
         proxy_pass http://127.0.0.1:3000;
 
-        # 此处转发地址末尾不能设置 `/`, 因为正则模式下 nginx 不知道如何处理请求地址
+        # 访问 /api/user/1 -> 转发到 http://127.0.0.1:3000/api/user/1
+        # 正则模式下不能对转发地址配置路径, 比如在末尾设置 `/`
     }
 
     location ~ ^/api/(.+)$ {
