@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 题外篇：Nginx 实用配置指南
+title: Nginx 使用中的一些经验
 permalink: /extras/nginx-configuration-tips/
 nav_order: 10
 ---
@@ -30,13 +30,6 @@ http {
 - `gzip_vary on` 会增加头信息 `Vary: Accept-Encoding`，便于区分压缩和未压缩响应。
 - 音视频, 图像等文件不用压缩, 这类文件大多情况下都是已经压缩过的，通常这类文件体积比较大，对这类文件进行压缩浪费 CPU 资源并延迟了服务的响应。
 
-可以使用下面的命令验证响应是否启用了 gzip：
-
-```bash
-curl -I -H 'Accept-Encoding: gzip' http://127.0.0.1:8080/index.html
-```
-
-响应头中出现 `Content-Encoding: gzip` 表示配置已经生效。
 
 ## 手动预压缩文件并启用 `gzip_static`
 
@@ -97,8 +90,8 @@ nginx -t
 nginx -s reload
 ```
 
-## 使用 `map` 生成变量，减少复杂的 `if`
 
+## 使用 `map` 生成变量，减少复杂的 `if`
 
 ```nginx
 map $http_user_agent $block_ua {
@@ -140,7 +133,7 @@ server {
 文件名包含哈希时，例如 `app.a1b2c3.js`，适合设置长期缓存。
 
 ```nginx
-location ~* \.(?:css|js|png|jpe?g|gif|svg|webp|ico|woff2?)$ {
+location ~* \.[0-9a-f]{6,}\.(?:css|js|png|jpe?g|gif|svg|webp|ico|woff2?)$ {
     try_files $uri =404;
     add_header Cache-Control "public, max-age=2592000, immutable";
     access_log off;
