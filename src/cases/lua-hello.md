@@ -1,11 +1,11 @@
 ---
 layout: default
-title: OpenResty Lua Hello World
+title: Lua Hello World
 permalink: /cases/lua-hello/
 nav_order: 8
 ---
 
-# OpenResty Lua Hello World
+# Lua Hello World
 
 
 ## 配置
@@ -32,7 +32,7 @@ server {
 local _M = {}
 
 function _M.message()
-    return "Hello OpenResty!"
+    return "Hello!"
 end
 
 return _M

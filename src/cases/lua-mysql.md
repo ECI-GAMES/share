@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Lua 查询 MySQL
+title: Lua & MySQL
 permalink: /cases/lua-mysql/
 nav_order: 9
 ---
 
-# Lua 查询 MySQL
+# Lua & MySQL
 
 #### 数据库表示例
 

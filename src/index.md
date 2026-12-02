@@ -30,6 +30,6 @@ nav_order: 1
 ## 4 OpenResty/Lua 动态能力
 
 
-7. [OpenResty Lua Hello World]({{ '/cases/lua-hello/' | relative_url }})
-8. [Lua 查询 MySQL]({{ '/cases/lua-mysql/' | relative_url }})
-9. [Lua + Redis 用户身份鉴权]({{ '/cases/lua-redis-auth/' | relative_url }})
+7. [Lua Hello World]({{ '/cases/lua-hello/' | relative_url }})
+8. [Lua & MySQL]({{ '/cases/lua-mysql/' | relative_url }})
+9. [Lua & Redis]({{ '/cases/lua-redis-auth/' | relative_url }})

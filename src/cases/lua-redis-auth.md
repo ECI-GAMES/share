@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Lua + Redis 用户身份鉴权
+title: Lua & Redis
 permalink: /cases/lua-redis-auth/
 nav_order: 10
 ---
 
-# Lua + Redis 用户身份鉴权
+# Lua & Redis
 
 ## 目标
 
