@@ -151,8 +151,9 @@ location ~* \.[0-9a-f]{6,}\.(?:css|js|png|jpe?g|gif|svg|webp|ico|woff2?)$ {
 常用的配置，可以提取到单独文件。<br/>
 公共配置集中维护后，可以减少不同服务之间的行为差异。
 
-# /data/snippets/proxy-common.conf
 
+
+`/data/snippets/proxy-common.conf`
 ```nginx
 proxy_http_version 1.1;
 proxy_set_header Host $host;
