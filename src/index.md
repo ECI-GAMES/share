@@ -32,3 +32,7 @@ nav_order: 1
 
 7. [Lua Hello World]({{ '/cases/lua-hello/' | relative_url }})
 8. [Lua & MySQL]({{ '/cases/lua-mysql/' | relative_url }})
+
+## 5 番外篇
+
+[番外篇]({{ '/extras/nginx-configuration-tips/' | relative_url }})
