@@ -1,6 +1,6 @@
 # Nginx / OpenResty 分享案例
 
-这是一个面向 GitHub Pages 的 Nginx / OpenResty 技术分享项目，首页先介绍 Nginx 的优点与适用边界，再使用 9 个可运行案例组织内容，适合用于技术分享、团队培训和配置复盘。
+这是一个面向 GitHub Pages 的 Nginx / OpenResty 技术分享项目，首页先介绍 Nginx 的优点与适用边界，再使用 8 个可运行案例组织内容，适合用于技术分享、团队培训和配置复盘。
 
 站点使用 [Cayman](https://github.com/pages-themes/cayman) 主题，以简洁的 GitHub Pages 风格展示案例内容。
 
@@ -18,16 +18,15 @@
 - [案例：负载均衡与故障转移](src/cases/load-balancing.md)
 - [案例：OpenResty Lua Hello World](src/cases/lua-hello.md)
 - [案例：Lua 查询 MySQL](src/cases/lua-mysql.md)
-- [案例：Lua + Redis 用户身份鉴权](src/cases/lua-redis-auth.md)
 
-所有 Nginx/OpenResty 配置案例都使用完整配置格式；数据库、Redis 和后端服务属于外部运行依赖，具体前置条件写在对应案例中。
+所有 Nginx/OpenResty 配置案例都使用完整配置格式；数据库和后端服务属于外部运行依赖，具体前置条件写在对应案例中。
 
 ## 阅读约定
 
 - 标准 Nginx 案例是完整 `nginx.conf`，OpenResty 案例是完整 OpenResty 配置；不需要再拼接隐藏的 `events`、`http` 或 `server` 片段。
 - 静态目录统一使用示例路径 `/srv/demo/site` 和 `/srv/demo/assets`；运行前准备对应目录或修改为实际路径。
 - 代理案例默认使用 `127.0.0.1:3000`，负载均衡案例使用 `3001`、`3002`、`3003`；端口没有后端监听时，配置仍可通过语法检查，但访问会失败。
-- 案例 9 需要 `lua-resty-mysql` 和 MySQL；案例 10 需要 `lua-resty-redis` 和 Redis，依赖安装命令写在案例页面中。
+- Lua 查询 MySQL 案例需要 `lua-resty-mysql` 和 MySQL，依赖安装命令写在案例页面中。
 - 示例密码、数据库地址和 Token 只用于演示，实际项目应改为环境配置或密钥管理。
 
 ## 本地预览

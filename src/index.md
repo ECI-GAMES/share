@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Nginx 分享案例
-description: 通过 9 个可运行案例学习 Nginx 与 OpenResty。
+description: 通过 8 个可运行案例学习 Nginx 与 OpenResty。
 nav_order: 1
 ---
 
@@ -32,4 +32,3 @@ nav_order: 1
 
 7. [Lua Hello World]({{ '/cases/lua-hello/' | relative_url }})
 8. [Lua & MySQL]({{ '/cases/lua-mysql/' | relative_url }})
-9. [Lua & Redis]({{ '/cases/lua-redis-auth/' | relative_url }})
