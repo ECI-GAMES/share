@@ -27,11 +27,11 @@ nav_order: 1
 5. [`location` 模式与匹配优先级]({{ '/cases/location-priority/' | relative_url }})
 6. [负载均衡与故障转移]({{ '/cases/load-balancing/' | relative_url }})
 
-## 4 OpenResty/Lua 动态能力
+## 4 Nginx 动态能力
 
 
-7. [Lua Hello World]({{ '/cases/lua-hello/' | relative_url }})
-8. [Lua & MySQL]({{ '/cases/lua-mysql/' | relative_url }})
+7. [Hello World]({{ '/cases/lua-hello/' | relative_url }})
+8. [MySQL]({{ '/cases/lua-mysql/' | relative_url }})
 
 ## 5 番外篇
 

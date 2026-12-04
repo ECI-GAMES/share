@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Lua Hello World
+title: Hello World
 permalink: /cases/lua-hello/
 nav_order: 8
 ---
