@@ -7,6 +7,7 @@ nav_order: 8
 
 # Lua Hello World
 
+使用 [`OpenResty`](https://openresty.org/cn/) 可以进行编程, `OpenResty` 在 Nginx 的基础上集成了 `Lua` 虚拟机, 同时 `OpenResty` 还包含了大量的 Nginx 三方模块，在使用 Lua 编写服务器逻辑时更加便捷。
 
 ## 配置
 
